@@ -1,0 +1,26 @@
+<div class="jegyarak-container">
+  <div class="page-header">
+    <h1>Jegyárak</h1>
+  </div>
+
+  <div class="content-wrapper">
+    <div class="ticket-table">
+      <div class="table-header">
+        <div class="header-cell type">Jegytípus</div>
+        <div class="header-cell price">Bruttó ár</div>
+      </div>
+
+      <div class="table-row" *ngFor="let ticket of ticketTypes">
+        <div class="cell type">
+          <h3>{{ ticket.name }}</h3>
+          <p class="description">{{ ticket.description }}</p>
+        </div>
+        <div class="cell price">
+          <span class="price-value">{{ ticket.price }}</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="disclaimer">{{ disclaimer }}</p>
+  </div>
+</div>

@@ -1,0 +1,53 @@
+<div class="movie-card">
+  <div class="movie-poster">
+    <img 
+      [src]="movie.posterUrl" 
+      [alt]="movie.title"
+      class="poster-image"
+      loading="lazy">
+    
+    <!-- Age Rating Badge -->
+    <div class="age-rating-badge">
+      <app-age-rating-icon [rating]="movie.ageRating"></app-age-rating-icon>
+    </div>
+
+    <!-- Premiere Badge -->
+    <div class="premiere-badge" *ngIf="movie.isPremiere && !movie.isCurrentlyShowing">
+      <span>Hamarosan</span>
+    </div>
+
+    <!-- Overlay on hover -->
+    <div class="movie-overlay">
+      <div class="overlay-content">
+        <h3 class="movie-title">{{ movie.title }}</h3>
+        <p class="movie-genre" *ngIf="movie.genre">{{ movie.genre }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="movie-info">
+    <h3 class="movie-title-mobile">{{ movie.title }}</h3>
+    
+    <!-- Premier Date (csak hamarosan filmekhez) -->
+    <div class="premiere-date" *ngIf="movie.isPremiere && movie.premiereDate && !movie.isCurrentlyShowing">
+      <strong>Premier:</strong> {{ movie.premiereDate | date: 'yyyy. MMMM d.' }}
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="movie-actions" *ngIf="movie.isCurrentlyShowing">
+      <a [routerLink]="['/film', movie.id]" class="btn btn-info">
+        További információ
+      </a>
+      <a [routerLink]="['/film', movie.id]" [fragment]="'jegyrendeles'" class="btn btn-primary">
+        Időpontok
+      </a>
+    </div>
+
+    <!-- Only Info Button for upcoming movies -->
+    <div class="movie-actions" *ngIf="!movie.isCurrentlyShowing">
+      <a [routerLink]="['/film', movie.id]" class="btn btn-info-full">
+        További információ
+      </a>
+    </div>
+  </div>
+</div>

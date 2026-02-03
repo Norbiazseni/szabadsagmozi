@@ -1,0 +1,100 @@
+<div class="schedule-container">
+  <h1 class="page-title">Műsorlista</h1>
+
+  <!-- Date Navigation -->
+  <div class="date-navigation">
+    <button class="nav-btn" (click)="previousWeek()" [disabled]="isFirstWeek">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+
+    <div class="dates-wrapper">
+      <div class="dates-container">
+        <button 
+          *ngFor="let date of availableDates" 
+          class="date-btn"
+          [class.active]="isSelectedDate(date)"
+          [class.premiere]="hasPremiereOnDate(date)"
+          (click)="selectDate(date)">
+          <span class="day-name">{{ getDayName(date) }}</span>
+          <span class="date-number">{{ date | date: 'd' }}</span>
+          <span class="premiere-badge" *ngIf="hasPremiereOnDate(date)">Premier</span>
+        </button>
+      </div>
+    </div>
+
+    <button class="nav-btn" (click)="nextWeek()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-container" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Műsor betöltése...</p>
+  </div>
+
+  <!-- Screenings for Selected Date -->
+  <div class="screenings-section" *ngIf="!isLoading && selectedDateScreenings.length > 0">
+    <div class="screening-card" *ngFor="let screening of selectedDateScreenings">
+      <div class="screening-poster">
+        <img [src]="screening.movie.posterUrl" [alt]="screening.movie.title" loading="lazy">
+        <div class="age-rating-badge">
+          <app-age-rating-icon [rating]="screening.movie.ageRating"></app-age-rating-icon>
+        </div>
+      </div>
+
+      <div class="screening-details">
+        <h3 class="movie-title">{{ screening.movie.title }}</h3>
+        <p class="movie-description">{{ screening.movie.description | slice:0:150 }}{{ screening.movie.description.length > 150 ? '...' : '' }}</p>
+        
+        <div class="screening-info">
+          <div class="info-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>{{ screening.startTime }}</span>
+          </div>
+          <div class="info-item">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span>{{ screening.date | date: 'yyyy. MMM d.' }}</span>
+          </div>
+          <div class="info-item" *ngIf="screening.movie.duration">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2a10 10 0 0 0 0 20 10 10 0 0 0 0-20z"></path>
+              <path d="M12 6v6l4 2"></path>
+            </svg>
+            <span>{{ screening.movie.duration }} perc</span>
+          </div>
+        </div>
+
+        <div class="screening-actions">
+          <a [routerLink]="['/film', screening.movie.id]" class="btn btn-info">
+            További információ
+          </a>
+          <a [routerLink]="['/jegyrendeles', screening.id]" class="btn btn-primary">
+            Jegyvásárlás
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- No Screenings Message -->
+  <div class="no-screenings" *ngIf="!isLoading && selectedDateScreenings.length === 0">
+    <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+      <polyline points="17 2 12 7 7 2"></polyline>
+    </svg>
+    <p>Ezen a napon nincs előadás.</p>
+  </div>
+</div>

@@ -1,0 +1,60 @@
+.payment-info {
+  background-color: #fff;
+  padding: 3rem 0;
+  border-top: 1px solid #e9ecef;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.payment-logos {
+  max-width: 600px;
+  width: 100%;
+  height: auto;
+}
+
+.payment-text {
+  max-width: 800px;
+}
+
+.payment-text p {
+  margin: 0.25rem 0;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.payment-text .license {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .payment-info {
+    padding: 2rem 0;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
+  .payment-logos {
+    max-width: 100%;
+  }
+
+  .payment-text p {
+    font-size: 0.85rem;
+  }
+
+  .payment-text .license {
+    font-size: 0.8rem;
+  }
+}

@@ -1,0 +1,42 @@
+<section class="hero-section">
+  <div class="carousel-container">
+    <!-- Previous Button -->
+    <button class="carousel-nav carousel-nav-prev" (click)="prevSlide()" aria-label="Previous">
+      <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+
+    <!-- Movie Cards -->
+    <div class="carousel-track">
+      <div class="movie-slide" *ngFor="let movie of visibleMovies; let i = index" [class.active]="i === 2">
+        <a [routerLink]="['/film', movie.id]" class="movie-link">
+          <div class="movie-poster-container">
+            <img [src]="movie.posterUrl" [alt]="movie.title" class="movie-poster">
+            <span class="badge" *ngIf="movie.badge">{{ movie.badge }}</span>
+            <div class="age-rating-badge" [attr.data-rating]="movie.ageRating">{{ movie.ageRating }}</div>
+          </div>
+          <h3 class="movie-title">{{ movie.title }}</h3>
+        </a>
+      </div>
+    </div>
+
+    <!-- Next Button -->
+    <button class="carousel-nav carousel-nav-next" (click)="nextSlide()" aria-label="Next">
+      <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Carousel Indicators -->
+  <div class="carousel-indicators">
+    <button 
+      *ngFor="let movie of movies; let i = index" 
+      class="indicator" 
+      [class.active]="i === currentIndex"
+      (click)="goToSlide(i)"
+      [attr.aria-label]="'Go to slide ' + (i + 1)">
+    </button>
+  </div>
+</section>

@@ -1,0 +1,140 @@
+.footer {
+  background-color: #000000;  /* Fekete háttér */
+  border-top: 1px solid #333;
+  margin-top: 4rem;
+  padding-top: 3rem;
+  padding-bottom: 2rem;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Footer Content Grid */
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.footer-section h3 {
+  color: #fff;  /* Fehér címek */
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #667eea;
+  display: inline-block;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-section ul li {
+  margin-bottom: 0.5rem;
+}
+
+.footer-section a {
+  color: #ccc;  /* Világos szöveg */
+  text-decoration: none;
+  transition: color 0.3s;
+  font-size: 0.95rem;
+}
+
+.footer-section a:hover {
+  color: #667eea;
+}
+
+.footer-section p {
+  margin: 0.5rem 0;
+  color: #ccc;  /* Világos szöveg */
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Contact Section Specific */
+.cinema-name {
+  font-weight: 600;
+  color: #fff !important;  /* Fehér */
+  margin-bottom: 0.75rem !important;
+}
+
+.address a,
+.phone a {
+  color: #667eea;
+  text-decoration: none;
+}
+
+.address a:hover,
+.phone a:hover {
+  text-decoration: underline;
+}
+
+.opening-hours {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background-color: #1a1a1a;  /* Sötét háttér */
+  border-radius: 6px;
+  border-left: 3px solid #667eea;
+}
+
+.hours-title {
+  color: #fff !important;  /* Fehér */
+  margin-bottom: 0.5rem !important;
+}
+
+.opening-hours p {
+  margin: 0.25rem 0;
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 1px solid #333;
+}
+
+.footer-bottom p {
+  margin: 0;
+  color: #999;
+  font-size: 0.9rem;
+}
+
+/* Responsive - maradhat ugyanaz */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer-section h3 {
+    font-size: 1.1rem;
+  }
+
+  .opening-hours {
+    margin-top: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .footer {
+    margin-top: 2rem;
+    padding-top: 2rem;
+  }
+
+  .footer-section {
+    text-align: left;
+  }
+}   
