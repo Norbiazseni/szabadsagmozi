@@ -38,9 +38,10 @@
           <div class="screening-times" *ngIf="movie.screeningTimes && movie.screeningTimes.length > 0">
             <a 
               *ngFor="let time of movie.screeningTimes"
-              [routerLink]="['/jegyfoglalas', time.screeningId]"
+              [routerLink]="['/jegyrendeles', time.screeningId]"
               class="time-button">
-              {{ time.time }}
+              <span class="time-text">{{ time.time }}</span>
+              <span class="ticket-icon">🎫</span>
             </a>
           </div>
           <a [routerLink]="['/film', movie.id]" class="show-schedule-link">Mikor lesz meg műsoron?</a>
