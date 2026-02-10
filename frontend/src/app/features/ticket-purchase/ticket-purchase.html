@@ -1,0 +1,126 @@
+<div class="ticket-purchase-container" *ngIf="!isLoading && screening">
+  <!-- Progress Steps -->
+  <div class="progress-steps">
+    <div class="step" [class.active]="step >= 1" [class.completed]="step > 1">
+      <div class="step-number">1</div>
+      <div class="step-label">Ülőhely választás</div>
+    </div>
+    <div class="step-line" [class.completed]="step > 1"></div>
+    <div class="step" [class.active]="step >= 2" [class.completed]="step > 2">
+      <div class="step-number">2</div>
+      <div class="step-label">Adatok megadása</div>
+    </div>
+    <div class="step-line" [class.completed]="step > 2"></div>
+    <div class="step" [class.active]="step >= 3">
+      <div class="step-number">3</div>
+      <div class="step-label">Összegzés</div>
+    </div>
+  </div>
+
+  <!-- Movie Info Header -->
+  <div class="movie-info-header">
+    <img [src]="screening.movie?.posterUrl" [alt]="screening.movie?.title" class="movie-poster-small">
+    <div class="movie-info-text">
+      <h2>{{ screening.movie?.title }}</h2>
+      <p class="screening-datetime">
+        {{ screening.date | date: 'yyyy. MMMM d.' }} - {{ screening.startTime }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Step 1: Seat Selection -->
+  <div class="step-content" *ngIf="step === 1">
+    <h3>Válasszon ülőhelyeket</h3>
+    
+    <div class="screen-container">
+      <div class="screen">Vászon</div>
+    </div>
+
+    <div class="seats-grid">
+      <div class="seat-row" *ngFor="let row of seats">
+        <div class="row-label">{{ row[0]?.row }}</div>
+        <div class="seats-in-row">
+          <button 
+            *ngFor="let seat of row" 
+            class="seat-btn"
+            [class.selected]="seat.isSelected"
+            [class.occupied]="!seat.isAvailable"
+            [disabled]="!seat.isAvailable"
+            (click)="selectSeat(seat)">
+            {{ seat.number }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="selected-summary" *ngIf="selectedSeats.length > 0">
+      <h4>Kiválasztott helyek: {{ selectedSeats.length }} db</h4>
+      <div class="price-summary">
+        <span>Összesen:</span>
+        <span class="price">{{ getTotalPrice() }} Ft</span>
+      </div>
+    </div>
+
+    <div class="step-actions">
+      <button class="btn btn-secondary" (click)="cancel()">Mégse</button>
+      <button class="btn btn-primary" [disabled]="!canProceedToCustomerInfo()" (click)="nextStep()">
+        Tovább
+      </button>
+    </div>
+  </div>
+
+  <!-- Step 2: Customer Information -->
+  <div class="step-content" *ngIf="step === 2">
+    <h3>Adja meg adatait</h3>
+    
+    <form class="customer-form">
+      <div class="form-group">
+        <label for="name">Név *</label>
+        <input type="text" id="name" [(ngModel)]="customerName" name="name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email cím *</label>
+        <input type="email" id="email" [(ngModel)]="customerEmail" name="email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Telefonszám</label>
+        <input type="tel" id="phone" [(ngModel)]="customerPhone" name="phone">
+      </div>
+    </form>
+
+    <div class="step-actions">
+      <button class="btn btn-secondary" (click)="previousStep()">Vissza</button>
+      <button class="btn btn-primary" [disabled]="!canProceedToPayment()" (click)="nextStep()">
+        Tovább
+      </button>
+    </div>
+  </div>
+
+  <!-- Step 3: Summary -->
+  <div class="step-content" *ngIf="step === 3">
+    <h3>Foglalás összegzése</h3>
+    
+    <div class="summary-box">
+      <p><strong>Film:</strong> {{ screening.movie?.title }}</p>
+      <p><strong>Időpont:</strong> {{ screening.date | date: 'yyyy. MMM d.' }} - {{ screening.startTime }}</p>
+      <p><strong>Helyek:</strong> {{ selectedSeats.length }} db</p>
+      <p><strong>Név:</strong> {{ customerName }}</p>
+      <p><strong>Email:</strong> {{ customerEmail }}</p>
+      <div class="total-price">{{ getTotalPrice() }} Ft</div>
+    </div>
+
+    <div class="step-actions">
+      <button class="btn btn-secondary" (click)="previousStep()">Vissza</button>
+      <button class="btn btn-success" (click)="submitReservation()">
+        Foglalás véglegesítése
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="loading-container" *ngIf="isLoading">
+  <div class="spinner"></div>
+  <p>Betöltés...</p>
+</div>

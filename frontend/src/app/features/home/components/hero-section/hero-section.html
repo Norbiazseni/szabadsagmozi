@@ -1,0 +1,78 @@
+<div class="hero-section">
+    <!-- Cinematic Background -->
+    <div class="hero-background-layer" *ngIf="movies[currentIndex] as activeMovie"
+         [style.backgroundImage]="'url(' + activeMovie?.posterUrl + ')'">
+    </div>
+    
+    <div class="carousel-content-wrapper">
+      
+      <!-- LEFT: Active Movie Details -->
+      <div class="hero-details" *ngIf="movies[currentIndex] as activeMovie">
+        <div class="hero-tags">
+            <span class="hero-tag">MOZI</span>
+            <span class="hero-tag highlight">PREMIER</span>
+        </div>
+
+        <h1 class="hero-title">{{ activeMovie?.title }}</h1>
+        
+        <div class="hero-meta">
+            <span class="meta-badge" *ngIf="activeMovie?.badge">{{ activeMovie?.badge }}</span>
+            <span class="meta-rating">{{ activeMovie?.ageRating }}</span>
+            <span class="meta-divider">•</span>
+            <span class="meta-text">2024</span>
+            <span class="meta-divider">•</span>
+            <span class="meta-text">Fantasy / Kaland</span>
+        </div>
+
+        <p class="hero-description">
+            Fedezd fel a legújabb filmélményeket a Szabadság Moziban. 
+            Éld át a varázslatot nagy vásznon!
+        </p>
+  
+        <div class="hero-actions">
+            <a [routerLink]="['/film', activeMovie?.id]" class="btn-hero primary">
+                Jegyfoglalás
+            </a>
+            <button class="btn-hero secondary">
+                Részletek
+            </button>
+        </div>
+      </div>
+  
+      <!-- RIGHT: Carousel Track -->
+      <div class="carousel-right-panel">
+          <button class="nav-btn prev" (click)="prevSlide()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+    
+          <div class="carousel-track">
+            <div 
+              class="movie-slide" 
+              *ngFor="let movie of visibleMovies; let i = index"
+              [class.active]="i === 0"
+              (click)="goToSlide((currentIndex + i) % movies.length)">
+              
+              <div class="movie-poster-container" *ngIf="movie">
+                <img [src]="movie?.posterUrl" class="movie-poster" [alt]="movie?.title">
+                <div class="poster-overlay"></div>
+              </div>
+            </div>
+          </div>
+    
+          <button class="nav-btn next" (click)="nextSlide()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+      </div>
+
+    </div>
+    
+    <!-- Bottom Indicators -->
+    <div class="carousel-indicators">
+        <button 
+          *ngFor="let _ of movies; let i = index"
+          class="indicator-dot" 
+          [class.active]="i === currentIndex"
+          (click)="goToSlide(i)">
+        </button>
+    </div>
+  </div>

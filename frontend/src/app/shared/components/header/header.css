@@ -1,0 +1,274 @@
+.header {
+  background-color: #000000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* Logo */
+.logo {
+  flex-shrink: 0;
+}
+
+.logo a {
+  text-decoration: none;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo-image {
+  height: 40px;
+  width: auto;
+}
+
+/* Search Container */
+.search-container {
+  flex: 1;
+  max-width: 600px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.search-input {
+  flex: 1;
+  padding: 0.75rem 1.25rem;
+  background-color: #1a1a1a;
+  border: 1px solid #333;
+  border-right: none;
+  border-radius: 25px 0 0 25px;
+  color: #fff;
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.3s;
+}
+
+.search-input::placeholder {
+  color: #666;
+  font-style: italic;
+}
+
+.search-input:focus {
+  background-color: #252525;
+  border-color: #667eea;
+}
+
+.search-button {
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 0 25px 25px 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  min-width: 60px;
+}
+
+.search-button:hover {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.search-button:active {
+  transform: translateY(0);
+}
+
+.search-button svg {
+  width: 20px;
+  height: 20px;
+  fill: white;
+}
+
+/* Navigation */
+.nav {
+  position: relative;
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+.nav-toggle span {
+  width: 25px;
+  height: 3px;
+  background-color: #fff;
+  transition: all 0.3s;
+  border-radius: 2px;
+}
+
+.nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav li {
+  white-space: nowrap;
+}
+
+.nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.3s;
+  padding: 0.5rem 0;
+  display: block;
+  position: relative;
+}
+
+.nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(to right, #667eea, #764ba2);
+  transition: width 0.3s ease;
+}
+
+.nav a:hover {
+  color: #667eea;
+}
+
+.nav a:hover::after,
+.nav a.active::after {
+  width: 100%;
+}
+
+.nav a.active {
+  color: #667eea;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .nav ul {
+    gap: 1.5rem;
+  }
+  
+  .nav a {
+    font-size: 0.95rem;
+  }
+
+  .search-container {
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 992px) {
+  .container {
+    padding: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .nav-toggle {
+    display: flex;
+    order: 3;
+  }
+
+  .search-container {
+    order: 2;
+    max-width: 100%;
+    flex: 1;
+  }
+
+  .logo {
+    order: 1;
+  }
+
+  .nav {
+    order: 4;
+    width: 100%;
+  }
+
+  .nav ul {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: #1a1a1a;
+    flex-direction: column;
+    gap: 0;
+    padding: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    border-radius: 8px;
+    min-width: 250px;
+    display: none;
+    margin-top: 1rem;
+  }
+
+  .nav ul.active {
+    display: flex;
+  }
+
+  .nav li {
+    width: 100%;
+  }
+
+  .nav a {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #333;
+  }
+
+  .nav a::after {
+    display: none;
+  }
+
+  .nav li:last-child a {
+    border-bottom: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .logo-text {
+    font-size: 1.25rem;
+  }
+
+  .logo-subtitle {
+    font-size: 0.75rem;
+  }
+  
+  .container {
+    padding: 0.75rem 1rem;
+  }
+
+  .search-input {
+    font-size: 0.85rem;
+    padding: 0.6rem 1rem;
+  }
+
+  .search-button {
+    padding: 0.6rem 1.25rem;
+    min-width: 50px;
+  }
+
+  .search-button svg {
+    width: 18px;
+    height: 18px;
+  }
+}

@@ -1,0 +1,84 @@
+<div class="home-container">
+  <!-- Hero Section / Carousel -->
+  <app-hero-section></app-hero-section>
+
+  <!-- Date Navigation Bar -->
+  <section class="date-navigation">
+    <div class="date-nav-container">
+      <button 
+        *ngFor="let dateInfo of availableDates" 
+        class="date-button"
+        [class.active]="dateInfo.date.toDateString() === selectedDate.toDateString()"
+        [class.premiere]="dateInfo.isPremiere"
+        (click)="selectDate(dateInfo.date)">
+        <span class="premiere-badge" *ngIf="dateInfo.isPremiere">Premier</span>
+        <span class="date-month">{{ dateInfo.monthName }}</span>
+        <span class="date-day">{{ dateInfo.dayNumber }}.</span>
+        <span class="date-weekday">{{ dateInfo.weekday }}</span>
+      </button>
+      <button class="date-button schedule-link" routerLink="/musor">
+        <span class="schedule-icon">≡</span>
+        <span class="schedule-text">Műsorlista</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Featured Movies Section -->
+  <section class="featured-movies" *ngIf="!isLoading">
+    <div class="featured-container">
+      <div *ngIf="featuredMovies.length === 0" class="no-screenings">
+        Nincs vetítés ezen a napon.
+      </div>
+      <div class="featured-movie" *ngFor="let movie of featuredMovies">
+        <div class="featured-poster">
+          <img [src]="movie.posterUrl" [alt]="movie.title">
+          <div class="age-rating-badge" [attr.data-rating]="movie.ageRating">{{ movie.ageRating }}</div>
+        </div>
+        <div class="featured-content">
+          <h2>{{ movie.title }}</h2>
+          <p class="movie-description">{{ movie.description }}</p>
+          <a [routerLink]="['/film', movie.id]" class="read-more">Tovább</a>
+          <div class="screening-times" *ngIf="movie.screeningTimes && movie.screeningTimes.length > 0">
+            <a 
+              *ngFor="let time of movie.screeningTimes"
+              [routerLink]="['/jegyrendeles', time.screeningId]"
+              class="time-button">
+              <span class="time-text">{{ time.time }}</span>
+              <span class="ticket-icon">🎫</span>
+            </a>
+          </div>
+          <a [routerLink]="['/film', movie.id]" class="show-schedule-link">Mikor lesz meg műsoron?</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loading State -->
+  <div class="loading-container" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Filmek betöltése...</p>
+  </div>
+
+  <!-- Current Movies Section -->
+  <section class="movies-section" *ngIf="!isLoading && currentMovies.length > 0">
+    <h2>Jelenleg műsoron</h2>
+    <div class="movies-grid">
+      <app-movie-card 
+        *ngFor="let movie of currentMovies" 
+        [movie]="movie">
+      </app-movie-card>
+    </div>
+  </section>
+
+  <!-- Upcoming Movies Section -->
+  <section class="movies-section upcoming-section" *ngIf="!isLoading && upcomingMovies.length > 0">
+    <h2>Hamarosan</h2>
+    <div class="movies-grid">
+      <app-movie-card 
+        *ngFor="let movie of upcomingMovies" 
+        [movie]="movie"
+        [showPremiere]="true">
+      </app-movie-card>
+    </div>
+  </section>
+</div>

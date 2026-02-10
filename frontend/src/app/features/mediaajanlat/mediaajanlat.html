@@ -1,0 +1,59 @@
+<div class="mediaajanlat-page">
+  <div class="page-header">
+    <h1>Médiaajánlat</h1>
+  </div>
+
+  <div class="content-container">
+    <div class="info-section">
+      <h2 class="section-title">HIRDETÉSI LEHETŐSÉGEK A MOZIBAN</h2>
+      
+      <p class="description">
+        A mozifilmek előtt lehetőség van reklámfilmek vetítésére. Ezen kívül lehetséges hirdetni, a mozi előterében, a moziegyeken és on-line felületeinken is.
+      </p>
+
+      <p class="description">
+        Reklámfilmek valamint online és print hirdetések elkészítését is vállaljuk.
+      </p>
+    </div>
+
+    <div class="quote-section">
+      <h2 class="section-title">AJÁNLATOT SZERETNE KÉRNI?</h2>
+      
+      <p class="quote-description">
+        Ha különóladást szeretne rendelni, termet bérelni vagy további információkra van szüksége, kérjük, hívja a 
+        <a href="tel:+36202806363" class="phone-link">+36-20-280-6363</a> 
+        telefonszámot vagy adja meg elérhetőségét az alábbi űrlapon és kollégánk 48 órán belül felveszi Önnel a kapcsolatot.
+      </p>
+
+      <form class="quote-form" (ngSubmit)="onSubmit()">
+        <div class="form-row">
+          <input 
+            type="text" 
+            class="form-input" 
+            placeholder="Név" 
+            [(ngModel)]="formData.name"
+            name="name"
+            required
+          />
+          <input 
+            type="email" 
+            class="form-input" 
+            placeholder="E-mail cím" 
+            [(ngModel)]="formData.email"
+            name="email"
+            required
+          />
+          <input 
+            type="tel" 
+            class="form-input" 
+            placeholder="Telefonszám" 
+            [(ngModel)]="formData.phone"
+            name="phone"
+            required
+          />
+        </div>
+        <button type="submit" class="submit-button">Visszahívást kérek</button>
+      </form>
+    </div>
+  </div>
+</div>
