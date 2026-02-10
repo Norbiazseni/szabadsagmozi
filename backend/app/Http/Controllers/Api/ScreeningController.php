@@ -154,4 +154,24 @@ class ScreeningController extends Controller
             'message' => 'Screening successfully deleted',
         ]);
     }
+
+    /**
+     * Get screenings by date
+     */
+    public function getByDate(string $date)
+    {
+        $screenings = Screening::with('film')
+            ->where('is_active', true)
+            ->whereDate('screening_time', $date)
+            ->orderBy('screening_time')
+            ->get();
+
+        return response()->json([
+            'success' => true,
+            'data' => [
+                'date' => $date,
+                'screenings' => $screenings,
+            ],
+        ]);
+    }
 }
